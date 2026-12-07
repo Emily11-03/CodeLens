@@ -1,0 +1,51 @@
+"""数据库层：SQLite 初始化与基础 CRUD。"""
+from .init_db import init_db, get_engine, get_session, DB_PATH
+from .crud import (
+    create_project,
+    create_task,
+    create_finding,
+    create_evidence,
+    get_task_with_findings,
+    list_projects,
+    # 知识库
+    create_knowledge_document,
+    get_knowledge_document,
+    list_knowledge_documents,
+    delete_knowledge_document,
+    search_knowledge_documents,
+    # P1 专项任务结果
+    create_code_mind_note,
+    get_code_mind_note_by_task,
+    create_experiment_outline,
+    get_experiment_outline_by_task,
+    create_meeting_result,
+    get_meeting_result_by_task,
+    create_risk_result,
+    get_risk_result_by_task,
+)
+
+__all__ = [
+    "init_db",
+    "get_engine",
+    "get_session",
+    "DB_PATH",
+    "create_project",
+    "create_task",
+    "create_finding",
+    "create_evidence",
+    "get_task_with_findings",
+    "list_projects",
+    "create_knowledge_document",
+    "get_knowledge_document",
+    "list_knowledge_documents",
+    "delete_knowledge_document",
+    "search_knowledge_documents",
+    "create_code_mind_note",
+    "get_code_mind_note_by_task",
+    "create_experiment_outline",
+    "get_experiment_outline_by_task",
+    "create_meeting_result",
+    "get_meeting_result_by_task",
+    "create_risk_result",
+    "get_risk_result_by_task",
+]
