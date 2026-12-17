@@ -1,0 +1,13 @@
+{
+  "color": [
+    { "name": "primary", "value": "#0F766E" },
+    { "name": "primary_light", "value": "#D1FAE5" },
+    { "name": "gold", "value": "#C8A96A" },
+    { "name": "bg", "value": "#F9FAFB" },
+    { "name": "text_main", "value": "#1F2937" },
+    { "name": "text_sub", "value": "#6B7280" },
+    { "name": "warn", "value": "#F59E0B" },
+    { "name": "danger", "value": "#DC2626" },
+    { "name": "ok", "value": "#065F46" }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "CodeLens 代码审查工作台鸿蒙轻量端"
+    },
+    {
+      "name": "internet_reason",
+      "value": "用于访问 CodeLens 后端服务读取任务、报告与知识库数据"
+    }
+  ]
+}

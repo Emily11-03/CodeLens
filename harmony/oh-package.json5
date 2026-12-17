@@ -1,0 +1,14 @@
+{
+  "modelVersion": "5.0.0",
+  "name": "codelens",
+  "version": "0.1.0",
+  "description": "CodeLens HarmonyOS 轻量端",
+  "main": "",
+  "author": "codelens",
+  "license": "Apache-2.0",
+  "dependencies": {},
+  "devDependencies": {
+    "@ohos/hvigor": "5.0.0",
+    "@ohos/hvigor-ohos-plugin": "5.0.0"
+  }
+}

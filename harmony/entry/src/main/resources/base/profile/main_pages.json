@@ -1,0 +1,12 @@
+{
+  "src": [
+    "pages/TaskListPage",
+    "pages/ReportDetailPage",
+    "pages/KnowledgeListPage",
+    "pages/MindNoteDetailPage",
+    "pages/ExpOutlineDetailPage",
+    "pages/MeetingResultPage",
+    "pages/RiskResultPage",
+    "pages/SettingsPage"
+  ]
+}
