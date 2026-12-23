@@ -124,8 +124,9 @@ def build() -> Presentation:
         ("资产：evidence-verifier Skill 包（纯标准库、可复用）", 0),
         ("· 路径：ecosystem/evidence-verifier-skill/", 1),
         ("· 含 SKILL.md / manifest.json / schema / examples / LICENSE / PUBLISHING.md", 1),
-        ("发布状态：待发布到 Agentic Hub（链接字段为 TODO，不填不存在的链接）", 0),
-        ("待办（issue/PR）：接入真实平台适配、Skill 正式发布（当前尚未提交）", 0),
+        ("发布状态：已提交审核，首次未通过 → 已修复待重新提交（1.0.1）", 0),
+        ("修复：路径沙箱 + 移除 FAILED 的 actual_hash 回传，详见 PUBLISHING.md", 1),
+        ("待办（issue/PR）：接入真实平台适配、Skill 重新提交审核", 0),
     ])
 
     add("十一、DEMO 演示流程（≤5 分钟）", [
@@ -146,12 +147,14 @@ def build() -> Presentation:
         ("面向脱敏小型项目演示，不追求全语言/超大仓库", 0),
     ])
 
-    add("十三、团队信息（占位）", [
+    add("十三、团队信息", [
         ("团队名称：meme", 0),
         ("作品名称：CodeLens", 0),
         ("仓库地址：https://github.com/Emily11-03/CodeLens", 0),
         ("在线体验：暂未提供（本地部署，见 docs/deployment.md）", 0),
-        ("成员 / 分工 / 联系方式：TODO（人工补充）", 0),
+        ("成员：1 人（独立参赛）", 0),
+        ("分工：独立承担全部（产品 / 前后端 / 测试 / 文档 / 答辩）", 0),
+        ("联系方式：456123789aq@gmail.com", 0),
         ("开源协议：Apache-2.0", 0),
     ])
 

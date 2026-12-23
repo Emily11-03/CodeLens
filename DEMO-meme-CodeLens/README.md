@@ -52,9 +52,11 @@ cd frontend && npm ci && npm run dev -- --host localhost
 
 Apache-2.0，详见仓库根 `LICENSE`。第三方依赖许可见仓库根 `THIRD-PARTY-NOTICES.md`。
 
-## 七、团队信息（占位）
+## 七、团队信息
 
 - 团队名称：meme
 - 作品名称：CodeLens
-- 成员 / 分工 / 联系方式：TODO（人工补充）
+- 成员：1 人（独立参赛）
+- 分工：独立承担全部工作（产品设计与需求分析、后端与前端开发、测试与并发稳定性加固、文档与提交材料、答辩演示）
+- 联系方式：456123789aq@gmail.com
 - 在线体验地址：暂无（本地部署）
