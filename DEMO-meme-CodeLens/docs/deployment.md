@@ -5,8 +5,8 @@
 
 ## 1. 环境要求
 
-- Python 3.10+（推荐 3.11/3.12；本机验证 3.14 亦可）
-- Node.js 18+ / npm（本机 24.x）
+- Python 3.10+（推荐 3.11/3.12）
+- Node.js 18+ / npm
 - （可选）`bandit`：静态扫描工具。未安装时适配层显式 `tool_unavailable`，不伪造告警。
 - （可选）Docker / docker-compose：容器化启动。
 

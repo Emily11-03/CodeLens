@@ -1,6 +1,6 @@
 # CodeLens 核心技术方案（technical_solution）
 
-> 适用版本：本提交包对应代码（2026-12 决赛提交）。以 `docs/功能-代码-验收对照表.md` 与本次实测为骨架，**只写当前真实实现**，不写历史改造流水。
+> 适用版本：本提交包对应的代码（2026-12 决赛提交）。
 > 团队：meme ｜ 作品：CodeLens ｜ 仓库：https://github.com/Emily11-03/CodeLens
 
 ## 1. 多智能体编排
@@ -44,7 +44,7 @@
   - 终态：推送完整 `snapshot` 后发 `done`（携带终态 `status`）；
   - **超时（约 `WORKSWARM_TIMEOUT+60`）**：任务未终态时至少推送一次 `snapshot`（`timed_out=true`），**不发 `done`**；前端收到 `done` 若任务仍未终态不会永久停止，持续轮询兜底直到终态。
 - **并发健壮性**：`(task_id, seq)` 唯一索引 + 插入冲突重试（最多 3 次），`init_db` 幂等迁移（先清理历史重复再建唯一索引）。
-- **连接池与短会话**：显式连接池（`pool_size=20 / max_overflow=40 / pool_timeout=15 / pre_ping`），SQLite `check_same_thread=False` + `timeout=30`，连接事件开启 `WAL` 与 `busy_timeout`；SSE 长连接不使用请求级会话，每轮用短生命周期会话查询后关闭，避免连接池耗尽（支撑 30 并发与多位评委轮流体验）。
+- **连接池与短会话**：显式连接池（`pool_size=20 / max_overflow=40 / pool_timeout=15 / pre_ping`），SQLite `check_same_thread=False` + `timeout=30`，连接事件开启 `WAL` 与 `busy_timeout`；SSE 长连接不使用请求级会话，每轮用短生命周期会话查询后关闭，避免连接池耗尽（支撑 30 并发稳定运行）。
 
 ## 5. 知识库
 
@@ -58,8 +58,8 @@
 - **容器**：`docker compose up --build`，前端 nginx 静态托管 + `/api` 反代 + SPA 深链回退 + 关闭 SSE 缓冲。
 - 详见 `docs/deployment.md`。
 
-## 7. 与“禁止造假”约束的一致性
+## 7. 数据真实性与来源标注
 
 - `data_source` 字段如实区分 `degrade`（未接真实平台）与 `live`；默认降级，界面与文档均如实标注，**不把降级数据伪装为 live**。
 - bandit 不可用 → `tool_unavailable`，**不编造告警**；误报抑制率在无原始告警时为 `None`。
-- 不编造 openJiuwen issue/PR/Hub 链接；生态现状如实见 `ecosystem/ecosystem_report.md`。
+- 生态使用与贡献现状见 `ecosystem/ecosystem_report.md`。

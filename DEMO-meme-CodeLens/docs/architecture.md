@@ -1,6 +1,6 @@
 # CodeLens 系统架构（architecture）
 
-> 适用版本：本提交包对应的代码（2026-12 决赛提交）。本文只描述**当前真实实现**，不含历史改造流水。
+> 适用版本：本提交包对应的代码（2026-12 决赛提交）。
 > 团队：meme ｜ 作品：CodeLens ｜ 仓库：https://github.com/Emily11-03/CodeLens
 
 ## 1. 总体架构
@@ -87,12 +87,12 @@ flowchart LR
 |---|---|
 | Vue3 + Vite | 组合式 API 便于抽 `useXxx` 复用；Vite 构建快、按需分包（重型解析库动态导入）。 |
 | FastAPI | 类型友好、自动 OpenAPI、原生 `StreamingResponse` 支持 SSE、依赖注入管理会话生命周期。 |
-| SQLAlchemy 2.x + SQLite | 轻量零运维，适合演示与单机部署；显式连接池 + WAL + `busy_timeout` 满足 30 并发稳定（见 T1）。 |
+| SQLAlchemy 2.x + SQLite | 轻量零运维，适合演示与单机部署；显式连接池 + WAL + `busy_timeout` 满足 30 并发稳定运行。 |
 | 纯标准库核验器 | 核验逻辑与业务/大模型解耦，可独立运行、可审计；避免“自证清白”，是「证据绑定 + 独立核验」创新的可信基础。 |
 | 适配层隔离平台调用 | 平台地址/token/降级开关集中；换真实平台不改业务层；运行时不依赖 CodeArts Agent。 |
 | SSE 而非 WebSocket | 任务事件为“服务端→客户端”单向增量，SSE 更轻量、可断线续传（`Last-Event-ID` / `?after=`）。 |
 
-## 5. 当前限制（如实标注）
+## 5. 当前限制
 
 - **未接入真实 openJiuwen WorkSwarm 平台**：默认 `WORKSWARM_DEGRADE=true`，适配层以真实本地工具 + 规则分析跑通闭环；真实平台路径已预留（`WORKSWARM_BASE_URL/TOKEN`）。详见 `ecosystem/ecosystem_report.md`。
 - **bandit 为可选依赖**：未安装时静态扫描显式 `tool_unavailable`，不伪造告警；此时“误报抑制率”指标为 `None`（不可计算）。
