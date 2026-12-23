@@ -1,0 +1,36 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Microsoft YaHei,44,&H00FFFFFF,&H00FFFFFF,&H80000000,&H80000000,0,0,0,0,100,100,0,0,3,10,0,2,60,60,46,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:06.80,Default,,0,0,0,,开场：CodeLens 代码审查工作台｜选择「自由开发者」身份，解锁全部模块
+Dialogue: 0,0:00:06.80,0:00:17.50,Default,,0,0,0,,帮助中心快速上手：三步了解证据驱动审查，第一条结论都能被独立核验
+Dialogue: 0,0:00:17.50,0:00:31.00,Default,,0,0,0,,工作台首页：项目、任务、待核验 Finding、知识库文档一屏总览
+Dialogue: 0,0:00:31.00,0:00:42.00,Default,,0,0,0,,从快捷操作进入代码审查：新建「演示项目 demo」，主语言 Python
+Dialogue: 0,0:00:42.00,0:00:50.50,Default,,0,0,0,,项目详情页：上传 vulnerable_app.py，点击「发起新任务」
+Dialogue: 0,0:00:50.50,0:01:04.00,Default,,0,0,0,,任务 A 目标「审查硬编码密钥」：排队 → 运行 → 生成证据化审查报告
+Dialogue: 0,0:01:04.00,0:01:14.00,Default,,0,0,0,,执行追踪全程可见：file_parser / knowledge_retriever / evidence_check / report_gen
+Dialogue: 0,0:01:14.00,0:01:29.50,Default,,0,0,0,,任务 B 换目标「只审查 SQL 注入」：同一份代码，目标驱动结论不同
+Dialogue: 0,0:01:29.50,0:01:42.00,Default,,0,0,0,,目标会驱动相关性排序：硬编码密钥置顶，只审查 SQL 时仅保留相关结论
+Dialogue: 0,0:01:42.00,0:01:52.00,Default,,0,0,0,,两项任务均已完成，打开任务 A 的「审查报告」
+Dialogue: 0,0:01:52.00,0:02:12.50,Default,,0,0,0,,九段式审查报告：统计总览、任务摘要、分析范围、总体结论、问题清单、证据详情
+Dialogue: 0,0:02:12.50,0:02:24.00,Default,,0,0,0,,代码思维流程笔记：基于项目源码生成结构化梳理笔记
+Dialogue: 0,0:02:24.00,0:02:39.00,Default,,0,0,0,,笔记分 4 步并附证据引用；被篡改的 9999 行证据判「行号越界·待确认」
+Dialogue: 0,0:02:39.00,0:02:52.00,Default,,0,0,0,,实验文档知识提纲：上传实验文档，生成 7 部分提纲、知识点与思考题
+Dialogue: 0,0:02:52.00,0:03:04.00,Default,,0,0,0,,课件辅助模块：生成结构化知识框架笔记，支持预览、复制、暂存与下载
+Dialogue: 0,0:03:04.00,0:03:13.50,Default,,0,0,0,,报告检阅模块：逐条检阅报告，输出结构化风险清单与修改建议
+Dialogue: 0,0:03:13.50,0:03:31.00,Default,,0,0,0,,会议纪要解析：拆解业务需求、待办与风险，并附证据引用
+Dialogue: 0,0:03:31.00,0:03:51.00,Default,,0,0,0,,项目风险预测：结合项目代码与知识库标签，输出分级风险与证据引用
+Dialogue: 0,0:03:51.00,0:04:03.00,Default,,0,0,0,,业务需求提取（SRS 生成）：生成结构化 SRS 文档，可复制、暂存、下载
+Dialogue: 0,0:04:03.00,0:04:13.50,Default,,0,0,0,,概要 & 详细设计生成：基于 SRS 输出架构方案、模块划分与详细设计文档
+Dialogue: 0,0:04:13.50,0:04:40.00,Default,,0,0,0,,大模型提示词优化：改写为结构化提示词，并给出模型选型与 Skills 建议
+Dialogue: 0,0:04:40.00,0:04:56.30,Default,,0,0,0,,私有知识库管理：导入安全编码规范文档供各任务检索｜全流程数据互通

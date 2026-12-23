@@ -45,7 +45,8 @@ cd frontend && npm ci && npm run dev -- --host localhost
 | 生态使用与贡献报告 | `ecosystem/ecosystem_report.md` |
 | 证据核验 Skill 资产包 | `ecosystem/evidence-verifier-skill/` |
 | 答辩 PPT | `presentation/defense.pptx`（生成脚本 `presentation/gen_defense.py`） |
-| 演示脚本 | `demo/demo_script.md` |
+| 演示视频 | `demo/demo_video.mp4`（1920×1080、30fps、时长 4:56、约 30MB、H.264+AAC、已烧录中文字幕；字幕源 `demo/demo_video.ass`） |
+| 演示脚本 | `demo/demo_script.md`（含成片时间线与重录分镜） |
 | 提交包 README | 本文件 |
 
 ## 六、开源协议
