@@ -26,12 +26,12 @@
 
 | 资产 | 路径 | 说明 | 发布状态 |
 |---|---|---|---|
-| 证据核验 Skill 资产包 | `ecosystem/evidence-verifier-skill/` | 将纯标准库证据核验器封装为独立、可复用的 Skill：`SKILL.md`、`manifest.json`、独立 `verifier/` 源码副本、`schema/input.json`、`schema/output.json`、`examples/`、`README.md`、`LICENSE`、`PUBLISHING.md`。 | **待发布**（发布到 Agentic Hub 的流程见 `PUBLISHING.md`；Hub 链接字段暂为 TODO，**未填写任何不存在的链接**）。 |
+| 证据核验 Skill 资产包 | `ecosystem/evidence-verifier-skill/` | 将纯标准库证据核验器封装为独立、可复用的 Skill：`SKILL.md`、`manifest.json`、独立 `verifier/` 源码副本、`schema/input.json`、`schema/output.json`、`examples/`、`README.md`、`LICENSE`、`PUBLISHING.md`。 | **已提交审核，首次未通过 → 已修复待重新提交（1.0.1）**：首次审核指出路径越界与 `actual_hash` 探测通道两项安全问题及 PUBLISHING.md 待填占位符残留，已全部修复（详见 `PUBLISHING.md` 第 4 节）；审核通过后的 Hub 链接将在发布成功时如实回填，**当前不填写任何不存在的链接**。 |
 
 ## 3. 待办（issue / PR）
 
 - 接入真实 openJiuwen WorkSwarm / JiuwenSwarm：将适配层 `dispatch_task/collect_result` 对接真实平台 API，并回归回调落库、结果轮询、失败重试。
-- 将 `evidence-verifier-skill` 正式发布到 Agentic Hub，并补充发布后的可访问链接（当前为 TODO）。
+- 将 `evidence-verifier-skill` 1.0.1 重新提交至 Agentic Hub 审核，通过后补充发布后的可访问链接（当前尚未通过，不填写不存在的链接）。
 - 视生态规范提交相关 issue / PR（当前**尚未提交**，故不列出任何虚构编号）。
 
 ## 4. 声明

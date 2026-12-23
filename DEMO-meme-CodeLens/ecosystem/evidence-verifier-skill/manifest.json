@@ -1,6 +1,6 @@
 {
   "name": "evidence-verifier",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "纯标准库证据核验器：校验文件路径、行号范围与片段 sha256 指纹，输出 PASSED/FAILED，用于让 Agent 结论可审计、不可造假。",
   "entrypoint": "verifier/evidence_verifier.py",
   "runtime": "Python 3.10+ 仅标准库",

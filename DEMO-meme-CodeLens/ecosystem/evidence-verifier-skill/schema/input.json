@@ -6,7 +6,7 @@
   "properties": {
     "project_root": {
       "type": ["string", "null"],
-      "description": "证据 file_path 为相对路径时的根目录；为空则视为绝对路径或相对当前工作目录。"
+      "description": "证据 file_path 的相对根目录；给定后强制路径沙箱，file_path 必须为相对路径且 realpath 后严格位于该目录之内（拒绝绝对路径、../ 逃逸与符号链接越界）。"
     },
     "items": {
       "type": "array",
@@ -16,7 +16,7 @@
         "required": ["file_path", "line_start", "line_end", "snippet_hash"],
         "properties": {
           "evidence_id": {"type": ["string", "null"], "description": "证据标识，便于回填结果。"},
-          "file_path": {"type": "string", "description": "证据指向的文件路径（相对 project_root 或绝对）。"},
+          "file_path": {"type": "string", "description": "证据指向的文件路径；给定 project_root 时须为相对路径并受根目录沙箱约束，禁止 .. 穿越。"},
           "line_start": {"type": "integer", "minimum": 1, "description": "起始行号（1-based，闭区间）。"},
           "line_end": {"type": "integer", "minimum": 1, "description": "结束行号（1-based，闭区间）。"},
           "snippet_hash": {"type": "string", "description": "片段文本的 sha256 指纹（UTF-8、保留换行）。"}

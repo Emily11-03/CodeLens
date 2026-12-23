@@ -1,3 +1,15 @@
+---
+name: evidence-verifier
+description: 对 Agent 结论绑定的证据（文件路径、行号区间、片段 sha256）做程序化真实性核验，输出 PASSED/FAILED，让结论可审计、不可造假。
+version: 1.0.1
+tags:
+  - evidence
+  - verification
+  - code-review
+  - audit
+  - stdlib-only
+---
+
 # SKILL：evidence-verifier（证据核验器）
 
 ## 名称
@@ -36,14 +48,16 @@
 }
 ```
 
-`status` ∈ `PASSED` / `FAILED`；`FAILED` 时 `reason` ∈ {`路径不存在`, `行号越界`, `指纹不匹配`, `行号区间非法（line_start>line_end 或 <1）`}。
+`status` ∈ `PASSED` / `FAILED`；`FAILED` 时 `reason` ∈ {`路径越界（超出项目根目录）`, `路径不存在`, `行号越界`, `指纹不匹配`, `行号区间非法（line_start>line_end 或 <1）`}。`actual_hash` 仅在 `PASSED` 时返回，`FAILED` 恒为 `null`。
 
-## 限制
+## 限制与安全边界
 - **纯 Python 标准库**实现，无第三方依赖、无网络调用、不引入大模型 / ORM / openJiuwen。
 - 仅校验“文件存在 + 行号在有效范围 + 片段 sha256 匹配”，**不理解语义**。
 - 指纹算法固定：`sha256(片段文本 UTF-8 编码，保留换行)`。
 - 只读文件，**不修改任何文件**。
 - 行号语义为 1-based 闭区间 `[line_start, line_end]`。
+- **路径沙箱**：给定 `project_root` 时，`file_path` 必须为相对路径，经 `os.path.realpath` 规范化后严格位于根目录之内；绝对路径、`../` 逃逸、指向根目录外的符号链接一律判 `FAILED(路径越界（超出项目根目录）)`，先于存在性判断以防探测越界文件。
+- **无哈希探测通道**：任何 `FAILED` 结果都不回传 `actual_hash`，避免对不可信证据来源构成任意文件内容的哈希爆破/探测通道。
 
 ## 参考实现
 - `verifier/evidence_verifier.py`（与 CodeLens 仓库同版本、纯标准库）

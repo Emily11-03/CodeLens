@@ -19,7 +19,7 @@ evidence-verifier-skill/
 │   ├── expected_output.json     # 实际运行得到的期望输出
 │   └── README.md
 ├── LICENSE                      # Apache-2.0
-├── PUBLISHING.md                # 发布到 Agentic Hub 指南（链接字段为 TODO）
+├── PUBLISHING.md                # 发布到 Agentic Hub 指南（含审核驳回与修复记录）
 └── README.md                    # 本文件
 ```
 
