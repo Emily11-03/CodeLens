@@ -13,6 +13,7 @@ from codelens.verifier.evidence_verifier import (
     REASON_LINE_OUT_OF_RANGE,
     REASON_FILE_NOT_FOUND,
     REASON_HASH_MISMATCH,
+    REASON_PATH_OUT_OF_ROOT,
 )
 
 
@@ -69,7 +70,8 @@ def test_hash_mismatch_failed():
         v = verify_evidence(path, 1, 1, "0" * 64)
         assert v.status == "FAILED"
         assert v.reason == REASON_HASH_MISMATCH
-        assert v.actual_hash is not None
+        # 安全修复：FAILED 不回传 actual_hash，杜绝任意文件哈希探测通道
+        assert v.actual_hash is None
     finally:
         os.remove(path)
 
@@ -121,3 +123,63 @@ def test_batch_verify():
         assert results[1]["reason"] == REASON_LINE_OUT_OF_RANGE
     finally:
         os.remove(path)
+
+
+# ---------------- 安全回归测试（证据核验沙箱） ----------------
+
+def test_absolute_path_rejected_when_root_given():
+    """给定 project_root 时，绝对路径不得绕过根目录沙箱。"""
+    root = tempfile.mkdtemp()
+    outside = _write_tmp_file("SECRET = 'do-not-read'\n")
+    try:
+        v = verify_evidence(outside, 1, 1, _sha("SECRET = 'do-not-read'\n"), project_root=root)
+        assert v.status == "FAILED"
+        assert v.reason == REASON_PATH_OUT_OF_ROOT
+        assert v.actual_hash is None
+    finally:
+        os.remove(outside)
+        import shutil
+        shutil.rmtree(root)
+
+
+def test_dotdot_escape_rejected():
+    """相对路径中的 ../ 不得逃逸 project_root。"""
+    root = tempfile.mkdtemp()
+    sub = os.path.join(root, "sub")
+    os.makedirs(sub, exist_ok=True)
+    outside = _write_tmp_file("SECRET = 'do-not-read'\n")
+    try:
+        # 构造从 root/sub 逃逸到外部文件的相对路径
+        rel = os.path.relpath(outside, sub)
+        v = verify_evidence(rel, 1, 1, _sha("SECRET = 'do-not-read'\n"), project_root=sub)
+        assert v.status == "FAILED"
+        assert v.reason == REASON_PATH_OUT_OF_ROOT
+        assert v.actual_hash is None
+    finally:
+        os.remove(outside)
+        import shutil
+        shutil.rmtree(root)
+
+
+def test_symlink_escape_rejected():
+    """指向根目录之外的符号链接不得绕过沙箱。"""
+    root = tempfile.mkdtemp()
+    outside = _write_tmp_file("SECRET = 'do-not-read'\n")
+    link = os.path.join(root, "link.py")
+    try:
+        os.symlink(outside, link)
+        v = verify_evidence("link.py", 1, 1, _sha("SECRET = 'do-not-read'\n"), project_root=root)
+        assert v.status == "FAILED"
+        assert v.reason == REASON_PATH_OUT_OF_ROOT
+        assert v.actual_hash is None
+    finally:
+        os.remove(outside)
+        import shutil
+        shutil.rmtree(root)
+
+
+def test_dotdot_rejected_without_root():
+    """未给定 project_root 时同样禁止 .. 路径穿越。"""
+    v = verify_evidence("../secret.py", 1, 1, "any")
+    assert v.status == "FAILED"
+    assert v.reason == REASON_PATH_OUT_OF_ROOT
