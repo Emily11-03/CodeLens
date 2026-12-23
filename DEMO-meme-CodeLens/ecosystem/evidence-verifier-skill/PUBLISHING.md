@@ -1,6 +1,6 @@
 # 发布到 Agentic Hub（发布指南）
 
-本文件说明如何将 `evidence-verifier` Skill 资产包发布到 openJiuwen Agentic Hub（官方托管实例 `https://agentichub.openjiuwen.com/`），以及当前版本的发布状态。发布入口与审核流程以官方最新文档为准（`https://agentichub.openjiuwen.com/publish-guide`）。
+本文件说明如何将 `evidence-verifier` Skill 资产包发布到 openJiuwen Agentic Hub（官方托管实例 `https://agentichub.openjiuwen.com/`），以及当前版本的发布结果。发布入口与审核流程以官方最新文档为准（`https://agentichub.openjiuwen.com/publish-guide`）。
 
 ## 1. 发布前检查清单
 
@@ -42,10 +42,12 @@ PY
 | 字段 | 值 | 说明 |
 |---|---|---|
 | 发布平台地址 | `https://agentichub.openjiuwen.com/` | 官方托管实例；发布指南：`https://agentichub.openjiuwen.com/publish-guide`。 |
-| Skill 详情页链接 | 审核通过后回填 | 以平台审核通过后的真实详情页地址为准。 |
+| Skill 详情页链接 | https://agentichub.openjiuwen.com/skills/f069ab3636424d5f91dd66c0073d307f?version=1.0.1 | 1.0.1 安全加固版已发布上架，公开可访问。 |
 | 发布账号 / 组织 | 以实际登录授权的 GitCode / GitHub 账号为准 | 作者信息在个人中心可见。 |
 | 版本与变更记录 | 1.0.0（初始版本）；1.0.1（安全加固版） | 见第 4 节。 |
-| 审核状态 | 1.0.1 已打包就绪，待提交审核 | — |
+| 审核状态 | 已发布（1.0.1） | 审核通过并公开上架。 |
+
+配套的 11 个业务模块 Skill（`codelens-*`，1.0.0）详情页链接见 `../ecosystem_report.md` 第 4 节。
 
 ## 4. 安全加固说明（1.0.1）
 

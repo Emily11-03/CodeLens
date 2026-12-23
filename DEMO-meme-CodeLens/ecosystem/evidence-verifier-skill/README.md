@@ -2,6 +2,8 @@
 
 将 CodeLens 的**纯标准库证据核验器**封装为独立、可复用的 Skill 资产，供其他 Agent / 工作流直接调用。
 
+- Agentic Hub 详情页（1.0.1）：https://agentichub.openjiuwen.com/skills/f069ab3636424d5f91dd66c0073d307f?version=1.0.1
+
 ## 目录结构
 
 ```

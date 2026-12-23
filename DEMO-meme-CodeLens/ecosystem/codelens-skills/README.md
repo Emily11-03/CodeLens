@@ -5,20 +5,20 @@
 
 ## 一、Skill 清单与身份对应
 
-| 分组 | 适用身份 | 对应模块（侧栏入口） | Skill 名（= 上传目录名） | 能力来源（如实） | 目录 |
-|---|---|---|---|---|---|
-| 通用 | 学生 / 在职 / 自由开发者 | 代码审查 | `codelens-code-review` | 后端本地分析逻辑移植（文件解析 + 规则 + 可选 bandit + goal 相关 + 证据核验） | `common/codelens-code-review/` |
-| 通用 | 全部身份 | 大模型提示词优化 | `codelens-prompt-optimize` | 前端规则引擎（提示词要素检测 / 结构化优化 / 模型与技能建议） | `common/codelens-prompt-optimize/` |
-| 通用 | 全部身份 | 私有知识库管理 | `codelens-knowledge-base` | 本地 JSON 知识库 + 关键词召回（标题 3 分 / 正文 2 分） | `common/codelens-knowledge-base/` |
-| 基础 | 共享内核 | 证据核验 | `evidence-verifier` | 纯标准库独立核验器（**已提交 1.0.1，无需重复上传**；此处副本供插件整体打包） | `common/evidence-verifier/` |
-| 学生专属 | 计算机专业学生 | 代码思维流程笔记 | `codelens-mind-note` | Agent 阅读代码/文本填写正文 + 规则脚本渲染提纲与执行流程步骤 | `student/codelens-mind-note/` |
-| 学生专属 | 计算机专业学生 | 实验文档知识提纲 | `codelens-exp-outline` | 前端规则引擎（7 小节提纲 / 知识点 / 行号证据引用） | `student/codelens-exp-outline/` |
-| 学生专属 | 计算机专业学生 | 课件辅助模块 | `codelens-courseware-assist` | 前端规则引擎（章节树 / 定义性质 / 对比 / 例题任务 / 速记版） | `student/codelens-courseware-assist/` |
-| 学生专属 | 计算机专业学生 | 报告检阅模块 | `codelens-report-review` | 前端规则引擎（问题信号检测 + 原文摘录 + 改进建议） | `student/codelens-report-review/` |
-| 在职专属 | 在职程序员 | 会议纪要解析 | `codelens-meeting-parse` | Agent 从纪要抽取需求/待办/风险 + 规则脚本生成分组、概要/详细设计、测试需求 | `engineer/codelens-meeting-parse/` |
-| 在职专属 | 在职程序员 | 项目风险预测分析 | `codelens-risk-predict` | Agent 识别风险 + 规则脚本展开原因/影响/触发条件/缓解建议 | `engineer/codelens-risk-predict/` |
-| 在职专属 | 在职程序员 | 业务需求提取分析（SRS 生成） | `codelens-srs-generate` | 前端规则引擎（缺失要素检测 + SRS 模板生成） | `engineer/codelens-srs-generate/` |
-| 在职专属 | 在职程序员 | 概要&详细设计生成 | `codelens-design-generate` | 前端规则引擎（SRS 缺失检测 + 概要/详细设计模板生成） | `engineer/codelens-design-generate/` |
+| 分组 | 适用身份 | 对应模块（侧栏入口） | Skill 名（= 上传目录名） | 能力来源（如实） | 目录 | Agentic Hub 详情页 |
+|---|---|---|---|---|---|---|
+| 通用 | 学生 / 在职 / 自由开发者 | 代码审查 | `codelens-code-review` | 后端本地分析逻辑移植（文件解析 + 规则 + 可选 bandit + goal 相关 + 证据核验） | `common/codelens-code-review/` | [v1.0.0](https://agentichub.openjiuwen.com/skills/08627bb3d6874b70a246f174da963ef2?version=1.0.0) |
+| 通用 | 全部身份 | 大模型提示词优化 | `codelens-prompt-optimize` | 前端规则引擎（提示词要素检测 / 结构化优化 / 模型与技能建议） | `common/codelens-prompt-optimize/` | [v1.0.0](https://agentichub.openjiuwen.com/skills/77399235dfd44b66a673bd70b6e35e67?version=1.0.0) |
+| 通用 | 全部身份 | 私有知识库管理 | `codelens-knowledge-base` | 本地 JSON 知识库 + 关键词召回（标题 3 分 / 正文 2 分） | `common/codelens-knowledge-base/` | [v1.0.0](https://agentichub.openjiuwen.com/skills/00fe055e3c994f1d8dcd8d4cc4275ae4?version=1.0.0) |
+| 基础 | 共享内核 | 证据核验 | `evidence-verifier` | 纯标准库独立核验器（**已发布 1.0.1**；此处副本供插件整体打包） | `common/evidence-verifier/` | [v1.0.1](https://agentichub.openjiuwen.com/skills/f069ab3636424d5f91dd66c0073d307f?version=1.0.1) |
+| 学生专属 | 计算机专业学生 | 代码思维流程笔记 | `codelens-mind-note` | Agent 阅读代码/文本填写正文 + 规则脚本渲染提纲与执行流程步骤 | `student/codelens-mind-note/` | [v1.0.0](https://agentichub.openjiuwen.com/skills/8db2e2bbd7be4605b11036e4df5bc3bb?version=1.0.0) |
+| 学生专属 | 计算机专业学生 | 实验文档知识提纲 | `codelens-exp-outline` | 前端规则引擎（7 小节提纲 / 知识点 / 行号证据引用） | `student/codelens-exp-outline/` | [v1.0.0](https://agentichub.openjiuwen.com/skills/0bc4bbe1effb4dbf9991ddb256441c20?version=1.0.0) |
+| 学生专属 | 计算机专业学生 | 课件辅助模块 | `codelens-courseware-assist` | 前端规则引擎（章节树 / 定义性质 / 对比 / 例题任务 / 速记版） | `student/codelens-courseware-assist/` | [v1.0.0](https://agentichub.openjiuwen.com/skills/18dd70b774bc4337b2de71fcb4a82aa2?version=1.0.0) |
+| 学生专属 | 计算机专业学生 | 报告检阅模块 | `codelens-report-review` | 前端规则引擎（问题信号检测 + 原文摘录 + 改进建议） | `student/codelens-report-review/` | [v1.0.0](https://agentichub.openjiuwen.com/skills/5624849957b3481aad9585df161e25a0?version=1.0.0) |
+| 在职专属 | 在职程序员 | 会议纪要解析 | `codelens-meeting-parse` | Agent 从纪要抽取需求/待办/风险 + 规则脚本生成分组、概要/详细设计、测试需求 | `engineer/codelens-meeting-parse/` | [v1.0.0](https://agentichub.openjiuwen.com/skills/1e4ce56bbe244cbd9b1e619b352412de?version=1.0.0) |
+| 在职专属 | 在职程序员 | 项目风险预测分析 | `codelens-risk-predict` | Agent 识别风险 + 规则脚本展开原因/影响/触发条件/缓解建议 | `engineer/codelens-risk-predict/` | [v1.0.0](https://agentichub.openjiuwen.com/skills/f59420003f424ac7a107ff621056a2bf?version=1.0.0) |
+| 在职专属 | 在职程序员 | 业务需求提取分析（SRS 生成） | `codelens-srs-generate` | 前端规则引擎（缺失要素检测 + SRS 模板生成） | `engineer/codelens-srs-generate/` | [v1.0.0](https://agentichub.openjiuwen.com/skills/44dfa20126844dbc92984222fab45a4f?version=1.0.0) |
+| 在职专属 | 在职程序员 | 概要&详细设计生成 | `codelens-design-generate` | 前端规则引擎（SRS 缺失检测 + 概要/详细设计模板生成） | `engineer/codelens-design-generate/` | [v1.0.0](https://agentichub.openjiuwen.com/skills/745430dd2a42428e904580466f551d4a?version=1.0.0) |
 
 合计：**11 个新增模块 Skill + 1 个已有核验器 Skill = 12 个 Skill**（`codelens-` 前缀统一，适合组合为 `codelens` 插件）。
 
@@ -28,15 +28,15 @@
 
 `icons/<skill-name>.png`：512×512 PNG，均小于 50KB（平台要求 ≤5MB）。上传时在发布表单里单独上传对应图标。
 
-## 三、上传步骤（Agentic Hub）
+## 三、上传步骤（Agentic Hub，已完成的流程记录）
 
 1. 打开 `https://agentichub.openjiuwen.com/` → 右上角「+ 发布」→ 类型选 **Skill** →「新 Skill」。
 2. 选择单个 Skill 目录上传（不要选 `codelens-skills/` 整包），例如 `codelens-skills/common/codelens-code-review/`；**包名须与目录名一致**（`codelens-code-review`）。
 3. 版本填 `1.0.0`（三段数字、无 `v` 前缀）；可见性选「公开」；简介与标签可直接复制对应目录 `manifest.json` 的 `description` 与 `tags`。
 4. 单独上传图标：`icons/codelens-code-review.png`。
 5. 建议顺序：先传通用 3 个（`codelens-code-review`、`codelens-prompt-optimize`、`codelens-knowledge-base`）→ 再传学生专属 4 个 → 再传在职专属 4 个。
-6. `evidence-verifier` 使用之前的 `../evidence-verifier/`（1.0.1）与 `../evidence-verifier-icon.png` 重新提交即可，本目录 `common/evidence-verifier/` 只是同版本副本，**不要重复上传同名同版本**。
-7. 插件升级：待上述 Skill 审核通过后，在平台按同一作者 / `codelens-` 前缀组合升级为插件（具体入口与规则以平台页面为准）。
+6. `evidence-verifier` 使用 `../evidence-verifier/`（1.0.1）与 `../evidence-verifier-icon.png` 提交，本目录 `common/evidence-verifier/` 只是同版本副本，**不要重复上传同名同版本**。
+7. 插件升级：上述 Skill 已全部发布，可按同作者 / `codelens-` 前缀组合升级为插件（具体入口与规则以平台页面为准）。
 
 ## 四、本地验证
 
