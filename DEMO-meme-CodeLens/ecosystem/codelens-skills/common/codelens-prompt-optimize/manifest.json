@@ -1,0 +1,21 @@
+{
+  "name": "codelens-prompt-optimize",
+  "version": "1.0.0",
+  "description": "分析自然语言提示词的歧义与缺失要素，输出结构化优化后的提示词、优化要点、领域/任务类型以及模型选型与技能/插件建议；命中违规关键词时拒绝优化。",
+  "entrypoint": "scripts/optimize_prompt.mjs",
+  "runtime": "Node.js 18+（仅内置模块）",
+  "license": "Apache-2.0",
+  "inputs": {
+    "schema": "schema/input.json"
+  },
+  "outputs": {
+    "schema": "schema/output.json"
+  },
+  "cli": "node scripts/optimize_prompt.mjs --file <提示词文本文件> [--tags a,b]  # 或 --text / stdin",
+  "tags": [
+    "prompt",
+    "prompt-optimization",
+    "rule-engine",
+    "nodejs"
+  ]
+}

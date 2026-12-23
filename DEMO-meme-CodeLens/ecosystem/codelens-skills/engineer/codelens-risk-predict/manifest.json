@@ -1,0 +1,21 @@
+{
+  "name": "codelens-risk-predict",
+  "version": "1.0.0",
+  "description": "把项目风险分析结果扩展为结构化风险报告：按综合风险等级与逐条风险，补齐可能原因、影响、触发条件与缓解建议，并输出 Markdown。",
+  "entrypoint": "scripts/expand_risks.mjs",
+  "runtime": "Node.js 18+（仅内置模块）",
+  "license": "Apache-2.0",
+  "inputs": {
+    "schema": "schema/input.json"
+  },
+  "outputs": {
+    "schema": "schema/output.json"
+  },
+  "cli": "node scripts/expand_risks.mjs --file <结构化 JSON>  # 输入 {risk_level, risks[]}",
+  "tags": [
+    "risk",
+    "analysis",
+    "engineer",
+    "nodejs"
+  ]
+}

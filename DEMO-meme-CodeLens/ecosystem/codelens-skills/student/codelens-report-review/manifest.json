@@ -1,0 +1,22 @@
+{
+  "name": "codelens-report-review",
+  "version": "1.0.0",
+  "description": "审阅学生实验报告/论文文本，输出含原文摘录、问题类型与改进建议的风险清单（占位内容、口语化主观表述、标题下内容缺失、标点断裂、结构完整性提示），不修改原文。",
+  "entrypoint": "scripts/review_report.mjs",
+  "runtime": "Node.js 18+（仅内置模块）",
+  "license": "Apache-2.0",
+  "inputs": {
+    "schema": "schema/input.json"
+  },
+  "outputs": {
+    "schema": "schema/output.json"
+  },
+  "cli": "node scripts/review_report.mjs --file <报告文本>",
+  "tags": [
+    "report-review",
+    "academic-writing",
+    "student",
+    "rule-engine",
+    "nodejs"
+  ]
+}

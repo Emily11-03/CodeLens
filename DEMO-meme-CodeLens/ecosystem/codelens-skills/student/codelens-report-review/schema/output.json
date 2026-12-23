@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "codelens-report-review output",
+  "type": "object",
+  "properties": {
+    "ok": {
+      "type": "boolean"
+    },
+    "report": {
+      "type": "string",
+      "description": "审阅结论与风险清单（Markdown）"
+    },
+    "need_focus": {
+      "type": "boolean"
+    },
+    "message": {
+      "type": "string"
+    },
+    "focus_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

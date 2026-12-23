@@ -56,7 +56,7 @@ docker compose down               # 停止
 | `CODELENS_AUTH_ENABLED` | `false` | 是否开启 Bearer Token 鉴权（答辩默认关闭）。 |
 | `CODELENS_API_TOKEN` | 空 | 鉴权开启时的访问令牌。 |
 | `CODELENS_ALLOWED_ORIGINS` | `*` | CORS 白名单（逗号分隔），生产建议收紧。 |
-| `CODELENS_DB_POOL_SIZE` | `20` | SQLAlchemy 连接池大小（T1 并发）。 |
+| `CODELENS_DB_POOL_SIZE` | `20` | SQLAlchemy 连接池大小（支撑 30 并发）。 |
 | `CODELENS_DB_MAX_OVERFLOW` | `40` | 连接池溢出上限。 |
 | `CODELENS_DB_POOL_TIMEOUT` | `15` | 取连接超时（秒）。 |
 

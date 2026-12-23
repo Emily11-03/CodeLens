@@ -32,8 +32,8 @@ cd frontend && npm ci && npm run dev -- --host localhost
 
 ## 四、示例数据
 
-- `../examples/sample-project/`：含硬编码密钥、SQL 注入拼接、异常处理过宽/缺失的脱敏小型 Python 示例项目（可直接上传演示）。
-- `../examples/tampered-evidence/`：篡改证据独立演示（`sample.py` + `evidence.json` + `expected_output.json`），演示“证据被篡改 → 核验器 FAILED → 降级为假设”。
+- `examples/sample-project/`：含硬编码密钥、SQL 注入拼接、异常处理过宽/缺失的脱敏小型 Python 示例项目（仓库地址：https://github.com/Emily11-03/CodeLens/tree/main/examples/sample-project ，可直接上传演示）。
+- `examples/tampered-evidence/`：篡改证据独立演示（`sample.py` + `evidence.json` + `expected_output.json`），演示“证据被篡改 → 核验器 FAILED → 降级为假设”（仓库地址：https://github.com/Emily11-03/CodeLens/tree/main/examples/tampered-evidence ）。
 
 ## 五、材料目录索引
 
@@ -44,6 +44,7 @@ cd frontend && npm ci && npm run dev -- --host localhost
 | 部署文档 | `docs/deployment.md` |
 | 生态使用与贡献报告 | `ecosystem/ecosystem_report.md` |
 | 证据核验 Skill 资产包 | `ecosystem/evidence-verifier-skill/` |
+| 业务模块 Skill 包（11 个模块 + 核验器副本） | `ecosystem/codelens-skills/` |
 | 答辩 PPT | `presentation/defense.pptx` |
 | 演示视频 | `demo/demo_video.mp4`（1920×1080、30fps、时长 4:56、约 30MB、H.264+AAC、已烧录中文字幕） |
 | 演示脚本 | `demo/demo_script.md` |

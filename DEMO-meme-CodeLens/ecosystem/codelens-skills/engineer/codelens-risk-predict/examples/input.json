@@ -1,0 +1,15 @@
+{
+  "risk_level": "high",
+  "risks": [
+    {
+      "title": "硬编码敏感信息风险",
+      "level": "high",
+      "description": "配置文件中疑似存在硬编码口令常量，存在凭据泄露风险。"
+    },
+    {
+      "title": "异常处理缺失",
+      "level": "medium",
+      "description": "关键路径捕获过宽异常并直接忽略，故障难以定位。"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "codelens-exp-outline",
+  "version": "1.0.0",
+  "description": "从实验指导书/实验文档文本提取 7 小节结构化知识提纲（实验目标、环境依赖、核心步骤、结果验证、思考题、注意事项、知识模块）、知识点清单与行号证据引用，并生成 Markdown。",
+  "entrypoint": "scripts/build_outline.mjs",
+  "runtime": "Node.js 18+（仅内置模块）",
+  "license": "Apache-2.0",
+  "inputs": {
+    "schema": "schema/input.json"
+  },
+  "outputs": {
+    "schema": "schema/output.json"
+  },
+  "cli": "node scripts/build_outline.mjs --file <实验文档文本> [--name <文档文件名>]",
+  "tags": [
+    "education",
+    "experiment",
+    "outline",
+    "knowledge-points",
+    "student",
+    "nodejs"
+  ]
+}

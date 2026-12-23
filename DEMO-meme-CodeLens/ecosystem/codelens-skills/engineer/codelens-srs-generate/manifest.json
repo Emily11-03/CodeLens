@@ -1,0 +1,23 @@
+{
+  "name": "codelens-srs-generate",
+  "version": "1.0.0",
+  "description": "从业务描述/会议纪要文本提取并生成结构化 SRS 需求文档（业务目标、用户角色、功能需求、非功能需求、约束、风险与待确认），并检测信息缺失项。",
+  "entrypoint": "scripts/generate_srs.mjs",
+  "runtime": "Node.js 18+（仅内置模块）",
+  "license": "Apache-2.0",
+  "inputs": {
+    "schema": "schema/input.json"
+  },
+  "outputs": {
+    "schema": "schema/output.json"
+  },
+  "cli": "node scripts/generate_srs.mjs --file <业务描述/纪要文本> [--project 名称] [--tags a,b] [--role 角色] [--now 时间]",
+  "tags": [
+    "srs",
+    "requirements",
+    "specification",
+    "engineer",
+    "rule-engine",
+    "nodejs"
+  ]
+}

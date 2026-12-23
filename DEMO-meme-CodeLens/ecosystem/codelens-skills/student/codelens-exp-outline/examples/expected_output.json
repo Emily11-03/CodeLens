@@ -1,0 +1,222 @@
+{
+  "ok": true,
+  "model": {
+    "sections": [
+      {
+        "key": "goal",
+        "title": "一、实验目标与背景",
+        "items": [
+          {
+            "text": "掌握 SHA-256 哈希算法与文件片段指纹的计算原理，理解证据核验的意义。",
+            "line": 4
+          }
+        ]
+      },
+      {
+        "key": "env",
+        "title": "二、环境与依赖准备",
+        "items": [
+          {
+            "text": "Python 3.10，Linux 操作系统，无需第三方依赖。",
+            "line": 7
+          },
+          {
+            "text": "具体操作：运行 python verify.py --file sample.py --line 1 --hash abc。",
+            "line": 11
+          }
+        ]
+      },
+      {
+        "key": "steps",
+        "title": "三、核心实验步骤",
+        "items": [
+          {
+            "text": "文档未提供该部分描述",
+            "line": 0,
+            "missing": true
+          }
+        ]
+      },
+      {
+        "key": "verify",
+        "title": "四、结果验证与证据核验",
+        "items": [
+          {
+            "text": "首先读取待校验文件，然后按行号区间截取片段，接着计算片段文本的 SHA-256 哈希，最后与预期指纹比对。",
+            "line": 10
+          },
+          {
+            "text": "预期输出 status=PASSED；",
+            "line": 14
+          },
+          {
+            "text": "若行号越界或指纹不匹配，输出 FAILED 并给出原因。",
+            "line": 14
+          }
+        ]
+      },
+      {
+        "key": "questions",
+        "title": "五、思考题与拓展",
+        "items": [
+          {
+            "text": "为什么需要对片段做规范化后再计算哈希？",
+            "line": 17
+          }
+        ]
+      },
+      {
+        "key": "notice",
+        "title": "六、总体注意事项",
+        "items": [
+          {
+            "text": "仅读取文件，不得修改原始源码；",
+            "line": 20
+          },
+          {
+            "text": "注意路径越界风险。",
+            "line": 20
+          }
+        ]
+      },
+      {
+        "key": "knowledge",
+        "title": "七、所需知识模块",
+        "items": [
+          {
+            "text": "哈希算法、文件编码、命令行参数解析。",
+            "line": 23
+          }
+        ]
+      }
+    ],
+    "knowledgePoints": [
+      {
+        "point": "基于哈希",
+        "evidence_id": "KP-1",
+        "line": 1
+      },
+      {
+        "point": "的证据指纹",
+        "evidence_id": "KP-1",
+        "line": 1
+      },
+      {
+        "point": "哈希算法",
+        "evidence_id": "KP-4",
+        "line": 4
+      },
+      {
+        "point": "与文件片段指纹",
+        "evidence_id": "KP-4",
+        "line": 4
+      },
+      {
+        "point": "的计算原理",
+        "evidence_id": "KP-4",
+        "line": 4
+      },
+      {
+        "point": "最后与预期指纹",
+        "evidence_id": "KP-10",
+        "line": 10
+      },
+      {
+        "point": "若行号越界或指纹",
+        "evidence_id": "KP-14",
+        "line": 14
+      },
+      {
+        "point": "为什么需要对片段做规范",
+        "evidence_id": "KP-17",
+        "line": 17
+      },
+      {
+        "point": "化后再计算哈希",
+        "evidence_id": "KP-17",
+        "line": 17
+      },
+      {
+        "point": "文件编码",
+        "evidence_id": "KP-23",
+        "line": 23
+      },
+      {
+        "point": "命令行参数解析",
+        "evidence_id": "KP-23",
+        "line": 23
+      }
+    ],
+    "evidence_refs": [
+      {
+        "file_path": "实验三_哈希证据指纹校验.md",
+        "line_start": 4,
+        "line_end": 4,
+        "evidence_id": "EV-goal",
+        "check_passed": false,
+        "pending": true,
+        "source": "local-rule",
+        "purpose": "一、实验目标与背景",
+        "check_reason": "本地规则提取，未经后端独立脚本核验"
+      },
+      {
+        "file_path": "实验三_哈希证据指纹校验.md",
+        "line_start": 7,
+        "line_end": 11,
+        "evidence_id": "EV-env",
+        "check_passed": false,
+        "pending": true,
+        "source": "local-rule",
+        "purpose": "二、环境与依赖准备",
+        "check_reason": "本地规则提取，未经后端独立脚本核验"
+      },
+      {
+        "file_path": "实验三_哈希证据指纹校验.md",
+        "line_start": 10,
+        "line_end": 14,
+        "evidence_id": "EV-verify",
+        "check_passed": false,
+        "pending": true,
+        "source": "local-rule",
+        "purpose": "四、结果验证与证据核验",
+        "check_reason": "本地规则提取，未经后端独立脚本核验"
+      },
+      {
+        "file_path": "实验三_哈希证据指纹校验.md",
+        "line_start": 17,
+        "line_end": 17,
+        "evidence_id": "EV-questions",
+        "check_passed": false,
+        "pending": true,
+        "source": "local-rule",
+        "purpose": "五、思考题与拓展",
+        "check_reason": "本地规则提取，未经后端独立脚本核验"
+      },
+      {
+        "file_path": "实验三_哈希证据指纹校验.md",
+        "line_start": 20,
+        "line_end": 20,
+        "evidence_id": "EV-notice",
+        "check_passed": false,
+        "pending": true,
+        "source": "local-rule",
+        "purpose": "六、总体注意事项",
+        "check_reason": "本地规则提取，未经后端独立脚本核验"
+      },
+      {
+        "file_path": "实验三_哈希证据指纹校验.md",
+        "line_start": 23,
+        "line_end": 23,
+        "evidence_id": "EV-knowledge",
+        "check_passed": false,
+        "pending": true,
+        "source": "local-rule",
+        "purpose": "七、所需知识模块",
+        "check_reason": "本地规则提取，未经后端独立脚本核验"
+      }
+    ],
+    "fileName": "实验三_哈希证据指纹校验.md",
+    "totalLines": 24
+  },
+  "markdown": "# 实验知识提纲（结构化 7 小节）\n\n## 一、实验目标与背景\n- 掌握 SHA-256 哈希算法与文件片段指纹的计算原理，理解证据核验的意义。\n\n## 二、环境与依赖准备\n- Python 3.10，Linux 操作系统，无需第三方依赖。\n- 具体操作：运行 python verify.py --file sample.py --line 1 --hash abc。\n\n## 三、核心实验步骤\n- 文档未提供该部分描述\n\n## 四、结果验证与证据核验\n- 首先读取待校验文件，然后按行号区间截取片段，接着计算片段文本的 SHA-256 哈希，最后与预期指纹比对。\n- 预期输出 status=PASSED；\n- 若行号越界或指纹不匹配，输出 FAILED 并给出原因。\n\n## 五、思考题与拓展\n- 为什么需要对片段做规范化后再计算哈希？\n\n## 六、总体注意事项\n- 仅读取文件，不得修改原始源码；\n- 注意路径越界风险。\n\n## 七、所需知识模块\n- 哈希算法、文件编码、命令行参数解析。\n\n---\n# 知识点清单\n- 基于哈希\n- 的证据指纹\n- 哈希算法\n- 与文件片段指纹\n- 的计算原理\n- 最后与预期指纹\n- 若行号越界或指纹\n- 为什么需要对片段做规范\n- 化后再计算哈希\n- 文件编码\n- 命令行参数解析\n\n---\n# 证据引用\n- 实验三_哈希证据指纹校验.md:4-4　证据ID=EV-goal　🔶 规则提取·未经核验（本地规则提取，未经后端独立脚本核验）\n- 实验三_哈希证据指纹校验.md:7-11　证据ID=EV-env　🔶 规则提取·未经核验（本地规则提取，未经后端独立脚本核验）\n- 实验三_哈希证据指纹校验.md:10-14　证据ID=EV-verify　🔶 规则提取·未经核验（本地规则提取，未经后端独立脚本核验）\n- 实验三_哈希证据指纹校验.md:17-17　证据ID=EV-questions　🔶 规则提取·未经核验（本地规则提取，未经后端独立脚本核验）\n- 实验三_哈希证据指纹校验.md:20-20　证据ID=EV-notice　🔶 规则提取·未经核验（本地规则提取，未经后端独立脚本核验）\n- 实验三_哈希证据指纹校验.md:23-23　证据ID=EV-knowledge　🔶 规则提取·未经核验（本地规则提取，未经后端独立脚本核验）"
+}

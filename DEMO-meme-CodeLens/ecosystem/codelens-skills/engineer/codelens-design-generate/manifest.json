@@ -1,0 +1,23 @@
+{
+  "name": "codelens-design-generate",
+  "version": "1.0.0",
+  "description": "基于 SRS 需求文档生成概要设计与详细设计文档（架构方案、模块划分、技术选型、接口、数据结构、关键流程、异常处理、运行环境约束），并检测 SRS 缺失项。",
+  "entrypoint": "scripts/generate_design.mjs",
+  "runtime": "Node.js 18+（仅内置模块）",
+  "license": "Apache-2.0",
+  "inputs": {
+    "schema": "schema/input.json"
+  },
+  "outputs": {
+    "schema": "schema/output.json"
+  },
+  "cli": "node scripts/generate_design.mjs --file <SRS 文本/Markdown> [--project 名称] [--tags a,b] [--env 技术栈] [--now 时间]",
+  "tags": [
+    "design",
+    "architecture",
+    "srs",
+    "engineer",
+    "rule-engine",
+    "nodejs"
+  ]
+}

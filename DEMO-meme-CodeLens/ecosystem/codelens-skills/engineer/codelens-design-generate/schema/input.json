@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "codelens-design-generate input",
+  "type": "object",
+  "required": [
+    "text"
+  ],
+  "properties": {
+    "text": {
+      "type": "string",
+      "description": "SRS 需求文档正文"
+    },
+    "project": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "env": {
+      "type": "string",
+      "description": "既定技术栈/环境约束"
+    },
+    "now": {
+      "type": "string",
+      "description": "可选，固定生成时间便于复现"
+    }
+  }
+}
