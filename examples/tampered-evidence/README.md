@@ -16,13 +16,13 @@
 cd backend
 # 合法证据（应 PASSED）——把 <HASH> 换成 evidence.json 中 EV-OK 的 snippet_hash
 python -m codelens.verifier.evidence_verifier \
-  --file ../examples/tampered-evidence/sample.py \
+  --root .. --file examples/tampered-evidence/sample.py \
   --line-start 1 --line-end 1 --hash <HASH>
 # 输出：status=PASSED
 
 # 篡改证据（应 FAILED / 行号越界）
 python -m codelens.verifier.evidence_verifier \
-  --file ../examples/tampered-evidence/sample.py \
+  --root .. --file examples/tampered-evidence/sample.py \
   --line-start 9999 --line-end 9999 --hash tampered_for_demo
 # 输出：status=FAILED  reason=行号越界
 ```

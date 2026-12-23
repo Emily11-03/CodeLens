@@ -83,7 +83,7 @@
   ```
 - 镜头 5 核验器 CLI（在 `backend/` 目录执行）：
   ```bash
-  python -m codelens.verifier.evidence_verifier --file ../examples/tampered-evidence/sample.py --line-start 1 --line-end 1 --hash 9f589ce0512dfdd05527e883c2f623e2db9e17cf3aff4e2b569f162265dad0ae
-  python -m codelens.verifier.evidence_verifier --file ../examples/tampered-evidence/sample.py --line-start 9999 --line-end 9999 --hash tampered_for_demo
+  python -m codelens.verifier.evidence_verifier --root .. --file examples/tampered-evidence/sample.py --line-start 1 --line-end 1 --hash 9f589ce0512dfdd05527e883c2f623e2db9e17cf3aff4e2b569f162265dad0ae
+  python -m codelens.verifier.evidence_verifier --root .. --file examples/tampered-evidence/sample.py --line-start 9999 --line-end 9999 --hash tampered_for_demo
   ```
 - 真实性口径：来源分「后端 Agent / 后端专项任务」（代码审查、知识库、思维笔记、会议纪要、风险预测、实验文档知识提纲）与「本地规则引擎」（提示词优化、SRS、概要&详细设计、课件辅助、报告检阅）。口播不得把本地规则引擎描述为大模型自动生成，须与「帮助中心 → 功能地图」标注一致。
