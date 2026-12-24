@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "codelens-courseware-assist input",
+  "type": "object",
+  "required": [
+    "text"
+  ],
+  "properties": {
+    "text": {
+      "type": "string",
+      "description": "课件/讲义正文"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "text",
+        "doc"
+      ],
+      "default": "text"
+    }
+  }
+}

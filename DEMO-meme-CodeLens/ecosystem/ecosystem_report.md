@@ -34,7 +34,7 @@
 
 ### 2.2 业务模块 Skill 包：`codelens-skills`（11 个模块 + 核验器副本）
 
-路径：`ecosystem/codelens-skills/`。按学生、在职两种身份的侧栏模块封装为可独立调用的 Skill，统一 `codelens-` 前缀，均已在 Agentic Hub 发布，便于后续组合升级为插件。
+路径：`ecosystem/codelens-skills/`。按学生、在职两种身份的侧栏模块封装为可独立调用的 Skill，统一 `codelens-` 前缀，均已在 Agentic Hub 发布；在此基础上已按身份组合为 2 个插件上架（见 2.3）。
 
 | 分组 | 适用身份 | 模块 | Skill 名 | 能力来源 | Agentic Hub 详情页 |
 |---|---|---|---|---|---|
@@ -54,6 +54,19 @@
 每个 Skill 目录结构一致：`SKILL.md`（YAML frontmatter）、`manifest.json`、`scripts/`、`schema/input.json`、`schema/output.json`、`examples/`（可复现输入与期望输出）、`README.md`、`LICENSE`（Apache-2.0）。图标位于 `ecosystem/codelens-skills/icons/`（512×512 PNG，均小于 50KB）；完整清单与上传指引见 `ecosystem/codelens-skills/README.md`。
 
 资产校验：`python ecosystem/codelens-skills/verify_examples.py` —— 校验 12 个 Skill 的元数据、frontmatter、入口脚本、图标、schema，并逐一运行示例与期望输出比对。
+
+### 2.3 身份能力插件：`codelens-student` / `codelens-engineer`
+
+路径：`ecosystem/codelens-plugins/`。将已发布的 Skill 按工作台侧栏身份组合为 2 个 `agent-plugin` 插件：每个插件自包含 8 个 Skill（共享核验内核 + 通用 3 + 身份专属 4），挂载一个插件即可获得该身份的完整能力；12 个单 Skill 保持独立可用，插件是其组合形态。
+
+| 插件名 | 显示名 | 适用身份 | 内置 Skill（8 个） | 版本 | Agentic Hub 详情页 |
+|---|---|---|---|---|---|
+| `codelens-student` | CodeLens 学生能力插件 | 计算机专业学生 | `evidence-verifier`、`codelens-code-review`、`codelens-prompt-optimize`、`codelens-knowledge-base`、`codelens-mind-note`、`codelens-exp-outline`、`codelens-courseware-assist`、`codelens-report-review` | 1.0.0 | [v1.0.0](https://agentichub.openjiuwen.com/assets/1bdcad5fe7a84ce29c98890dc2c9931a?version=1.0.0) |
+| `codelens-engineer` | CodeLens 在职能力插件 | 在职程序员 | `evidence-verifier`、`codelens-code-review`、`codelens-prompt-optimize`、`codelens-knowledge-base`、`codelens-meeting-parse`、`codelens-risk-predict`、`codelens-srs-generate`、`codelens-design-generate` | 1.0.0 | [v1.0.0](https://agentichub.openjiuwen.com/assets/ad4325d6e18c4f298940799101fb6195?version=1.0.0) |
+
+包结构：zip 顶层唯一目录 `<name>/`，含外层 `plugin.yaml`（`runtime.type: agent-plugin`、`metadata.author: meme`）与 512×512 `icon.png`；内层 `<name>/manifest.json`（`package_type: "plugin"`、`id` 等于插件名、`skills[]` 8 项 `mode: "all"`）、`README.md` 详情说明与 `skills/` 内嵌 Skill 目录。插件详情页地址为 `/assets/<id>?version=1.0.0`（单 Skill 为 `/skills/<id>`）。
+
+资产校验：`python ecosystem/codelens-plugins/verify_plugins.py` —— 校验 zip 顶层结构、`plugin.yaml` / `manifest.json` 字段、Skill 路径与 frontmatter、图标 PNG、无缓存文件与越界路径，结果 `ALL PLUGIN CHECKS PASSED (2 plugins)`；内置 Skill 与 `ecosystem/codelens-skills/` 源逐文件 SHA-256 一致。打包文件：`codelens-student.zip`、`codelens-engineer.zip`。
 
 ## 3. 使用说明与调用示例
 
@@ -94,12 +107,12 @@ node ecosystem/codelens-skills/engineer/codelens-srs-generate/scripts/generate_s
 ## 4. 发布状态与链接
 
 - 项目仓库：https://github.com/Emily11-03/CodeLens
-- 资产源码路径：`ecosystem/evidence-verifier-skill/`、`ecosystem/codelens-skills/`
-- Agentic Hub 发布：**12 个 Skill 已全部发布上架**（公开可检索），清单如下：
+- 资产源码路径：`ecosystem/evidence-verifier-skill/`、`ecosystem/codelens-skills/`、`ecosystem/codelens-plugins/`
+- Agentic Hub 发布：**12 个 Skill 与 2 个插件已全部发布上架**（公开可检索），清单如下：
 
-| Skill | 版本 | 详情页链接 |
+| 资产 | 版本 | 详情页链接 |
 |---|---|---|
-| `evidence-verifier` | 1.0.1 | https://agentichub.openjiuwen.com/skills/f069ab3636424d5f91dd66c0073d307f?version=1.0.1 |
+| Skill `evidence-verifier` | 1.0.1 | https://agentichub.openjiuwen.com/skills/f069ab3636424d5f91dd66c0073d307f?version=1.0.1 |
 | `codelens-code-review` | 1.0.0 | https://agentichub.openjiuwen.com/skills/08627bb3d6874b70a246f174da963ef2?version=1.0.0 |
 | `codelens-prompt-optimize` | 1.0.0 | https://agentichub.openjiuwen.com/skills/77399235dfd44b66a673bd70b6e35e67?version=1.0.0 |
 | `codelens-knowledge-base` | 1.0.0 | https://agentichub.openjiuwen.com/skills/00fe055e3c994f1d8dcd8d4cc4275ae4?version=1.0.0 |
@@ -111,6 +124,8 @@ node ecosystem/codelens-skills/engineer/codelens-srs-generate/scripts/generate_s
 | `codelens-risk-predict` | 1.0.0 | https://agentichub.openjiuwen.com/skills/f59420003f424ac7a107ff621056a2bf?version=1.0.0 |
 | `codelens-srs-generate` | 1.0.0 | https://agentichub.openjiuwen.com/skills/44dfa20126844dbc92984222fab45a4f?version=1.0.0 |
 | `codelens-design-generate` | 1.0.0 | https://agentichub.openjiuwen.com/skills/745430dd2a42428e904580466f551d4a?version=1.0.0 |
+| 插件 `codelens-student`（学生能力插件，8 Skill） | 1.0.0 | https://agentichub.openjiuwen.com/assets/1bdcad5fe7a84ce29c98890dc2c9931a?version=1.0.0 |
+| 插件 `codelens-engineer`（在职能力插件，8 Skill） | 1.0.0 | https://agentichub.openjiuwen.com/assets/ad4325d6e18c4f298940799101fb6195?version=1.0.0 |
 
-- 插件升级：`codelens-` 前缀的 11 个模块 Skill 可按平台规则组合升级为插件；`evidence-verifier` 作为共享核验内核可独立调用或随插件整体打包。
+- 插件升级：已完成。11 个 `codelens-*` 模块 Skill 与共享内核 `evidence-verifier` 已按学生 / 在职身份组合为 2 个插件（`codelens-student`、`codelens-engineer`）并在 Agentic Hub 上架；单 Skill 仍可按需独立调用。
 - 上游 issue / PR：暂无已提交链接；后续计划将适配层对接问题与 Skill 复用改进整理为 issue / PR 提交到 `openJiuwen-ai/jiuwenswarm`。

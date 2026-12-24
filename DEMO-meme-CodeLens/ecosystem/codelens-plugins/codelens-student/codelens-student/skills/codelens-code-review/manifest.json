@@ -1,0 +1,22 @@
+{
+  "name": "codelens-code-review",
+  "version": "1.0.0",
+  "description": "对本地项目源码做只读审查：规则检测硬编码敏感信息、SQL 注入、异常过宽与导入，按 goal 做相关性排序/过滤，并为每条结论绑定文件/行号/片段 sha256 证据并核验，输出 PASSED/FAILED 与是否降级为假设。",
+  "entrypoint": "scripts/code_review.py",
+  "runtime": "Python 3.10+（仅标准库；bandit 为可选依赖）",
+  "license": "Apache-2.0",
+  "inputs": {
+    "schema": "schema/input.json"
+  },
+  "outputs": {
+    "schema": "schema/output.json"
+  },
+  "cli": "python scripts/code_review.py --root <项目目录> --goal <审查目标> [--no-bandit] [--demo-tamper]",
+  "tags": [
+    "code-review",
+    "evidence",
+    "security",
+    "static-analysis",
+    "stdlib-only"
+  ]
+}

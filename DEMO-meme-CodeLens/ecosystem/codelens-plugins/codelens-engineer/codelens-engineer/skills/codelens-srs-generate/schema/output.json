@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "codelens-srs-generate output",
+  "type": "object",
+  "properties": {
+    "ok": {
+      "type": "boolean"
+    },
+    "missing": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "缺失的信息要素（角色/功能/非功能/长度等）"
+    },
+    "srs": {
+      "type": "string",
+      "description": "结构化 SRS 文档（Markdown）"
+    }
+  }
+}

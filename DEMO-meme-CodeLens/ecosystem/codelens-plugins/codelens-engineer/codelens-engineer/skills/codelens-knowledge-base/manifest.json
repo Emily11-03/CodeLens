@@ -1,0 +1,21 @@
+{
+  "name": "codelens-knowledge-base",
+  "version": "1.0.0",
+  "description": "在本地 JSON 文件中管理私有知识库文档（导入/检索/列表/删除），按关键词召回（标题命中 3 分、正文命中 2 分）并返回匹配片段，作为审查与专项任务的辅助证据来源。",
+  "entrypoint": "scripts/kb_store.py",
+  "runtime": "Python 3.10+（仅标准库）",
+  "license": "Apache-2.0",
+  "inputs": {
+    "schema": "schema/input.json"
+  },
+  "outputs": {
+    "schema": "schema/output.json"
+  },
+  "cli": "python scripts/kb_store.py --store kb.json add --title <标题> --content-file <文件> [--tags a,b] | search --q <关键词> | list | remove --doc-id <id>",
+  "tags": [
+    "knowledge-base",
+    "retrieval",
+    "local",
+    "stdlib-only"
+  ]
+}

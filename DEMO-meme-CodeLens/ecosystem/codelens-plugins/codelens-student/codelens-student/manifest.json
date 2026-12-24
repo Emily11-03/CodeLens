@@ -1,0 +1,48 @@
+{
+  "version": "1.0.0",
+  "package_type": "plugin",
+  "id": "codelens-student",
+  "name": "CodeLens 学生能力插件",
+  "description": "面向计算机专业学生的 CodeLens 能力包：证据绑定代码审查 + 提示词优化 + 私有知识库 + 代码思维笔记 / 实验文档提纲 / 课件辅助 / 报告检阅 / 证据核验（内置 8 个 Skill）。",
+  "tags": [
+    "codelens",
+    "code-review",
+    "student",
+    "evidence-verification",
+    "education"
+  ],
+  "skills": [
+    {
+      "dir": "skills/evidence-verifier",
+      "mode": "all"
+    },
+    {
+      "dir": "skills/codelens-code-review",
+      "mode": "all"
+    },
+    {
+      "dir": "skills/codelens-prompt-optimize",
+      "mode": "all"
+    },
+    {
+      "dir": "skills/codelens-knowledge-base",
+      "mode": "all"
+    },
+    {
+      "dir": "skills/codelens-mind-note",
+      "mode": "all"
+    },
+    {
+      "dir": "skills/codelens-exp-outline",
+      "mode": "all"
+    },
+    {
+      "dir": "skills/codelens-courseware-assist",
+      "mode": "all"
+    },
+    {
+      "dir": "skills/codelens-report-review",
+      "mode": "all"
+    }
+  ]
+}

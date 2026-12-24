@@ -1,0 +1,48 @@
+{
+  "version": "1.0.0",
+  "package_type": "plugin",
+  "id": "codelens-engineer",
+  "name": "CodeLens 在职能力插件",
+  "description": "面向在职程序员的 CodeLens 能力包：证据绑定代码审查 + 提示词优化 + 私有知识库 + 会议纪要解析 / 项目风险预测 / SRS 生成 / 概要&详细设计 / 证据核验（内置 8 个 Skill）。",
+  "tags": [
+    "codelens",
+    "code-review",
+    "engineer",
+    "evidence-verification",
+    "enterprise"
+  ],
+  "skills": [
+    {
+      "dir": "skills/evidence-verifier",
+      "mode": "all"
+    },
+    {
+      "dir": "skills/codelens-code-review",
+      "mode": "all"
+    },
+    {
+      "dir": "skills/codelens-prompt-optimize",
+      "mode": "all"
+    },
+    {
+      "dir": "skills/codelens-knowledge-base",
+      "mode": "all"
+    },
+    {
+      "dir": "skills/codelens-meeting-parse",
+      "mode": "all"
+    },
+    {
+      "dir": "skills/codelens-risk-predict",
+      "mode": "all"
+    },
+    {
+      "dir": "skills/codelens-srs-generate",
+      "mode": "all"
+    },
+    {
+      "dir": "skills/codelens-design-generate",
+      "mode": "all"
+    }
+  ]
+}

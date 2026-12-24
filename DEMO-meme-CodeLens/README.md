@@ -45,6 +45,7 @@ cd frontend && npm ci && npm run dev -- --host localhost
 | 生态使用与贡献报告 | `ecosystem/ecosystem_report.md` |
 | 证据核验 Skill 资产包 | `ecosystem/evidence-verifier-skill/` |
 | 业务模块 Skill 包（11 个模块 + 核验器副本） | `ecosystem/codelens-skills/` |
+| 身份能力插件包（学生 / 在职 2 个插件，已上架） | `ecosystem/codelens-plugins/` |
 | 答辩 PPT | `presentation/defense.pptx` |
 | 演示视频 | `demo/demo_video.mp4`（1920×1080、30fps、时长 4:56、约 30MB、H.264+AAC、已烧录中文字幕） |
 | 演示脚本 | `demo/demo_script.md` |

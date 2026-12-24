@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "codelens-code-review output",
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "object",
+      "description": "文件数、结论数、通过/假设数、goal 命中类别、bandit 状态、data_source"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "每条含 file_path/line_start/line_end/snippet_text/snippet_hash、goal_relevant、evidence_status、is_assumption"
+    },
+    "requirement_mappings": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "goal 审查点按 found/not_found/unknown 四态映射"
+    }
+  }
+}

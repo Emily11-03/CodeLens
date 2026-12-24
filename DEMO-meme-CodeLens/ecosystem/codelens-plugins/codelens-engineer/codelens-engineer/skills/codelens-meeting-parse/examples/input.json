@@ -1,0 +1,30 @@
+{
+  "requirements": [
+    {
+      "item": "实现用户登录与身份鉴权",
+      "status": "已明确",
+      "evidence_id": "EV-1"
+    },
+    {
+      "item": "权限校验规则细化",
+      "status": "待确认",
+      "evidence_id": null
+    }
+  ],
+  "todos": [
+    {
+      "item": "梳理鉴权接口清单",
+      "owner": "后端"
+    },
+    {
+      "item": "补充接口测试用例",
+      "owner": "测试"
+    }
+  ],
+  "risks": [
+    {
+      "item": "令牌存储位置尚未确定",
+      "level": "medium"
+    }
+  ]
+}

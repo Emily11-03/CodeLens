@@ -1,0 +1,23 @@
+{
+  "name": "codelens-courseware-assist",
+  "version": "1.0.0",
+  "description": "将课件/讲义文本结构化为学习笔记：章节树、核心定义、定理性质、对比分类、例题与课堂任务、极简速记背诵版。",
+  "entrypoint": "scripts/generate_courseware.mjs",
+  "runtime": "Node.js 18+（仅内置模块）",
+  "license": "Apache-2.0",
+  "inputs": {
+    "schema": "schema/input.json"
+  },
+  "outputs": {
+    "schema": "schema/output.json"
+  },
+  "cli": "node scripts/generate_courseware.mjs --file <课件文本> [--mode text|doc]",
+  "tags": [
+    "courseware",
+    "notes",
+    "study",
+    "student",
+    "rule-engine",
+    "nodejs"
+  ]
+}

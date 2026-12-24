@@ -1,0 +1,63 @@
+{
+  "summary": {
+    "goal": "只审查 SQL 注入",
+    "files_scanned": 1,
+    "python_files_analyzed": 1,
+    "total_findings": 1,
+    "passed": 1,
+    "assumptions": 0,
+    "goal_relevant": 1,
+    "applied_categories": [
+      "SQL注入"
+    ],
+    "only_scope_filter": true,
+    "bandit": {
+      "available": false,
+      "status": "disabled"
+    },
+    "demo_tamper": false,
+    "data_source": "local-analysis"
+  },
+  "findings": [
+    {
+      "finding_id": "F-001",
+      "title": "疑似 SQL 注入风险",
+      "description": "文件 vulnerable_app.py 第 8 行疑似通过字符串拼接/格式化构造 SQL，存在注入风险。",
+      "severity": "high",
+      "category": "SQL注入",
+      "impact": "",
+      "suggestion": "改用参数化查询（占位符 + 参数绑定），禁止拼接用户输入。",
+      "confidence": "medium",
+      "file_path": "vulnerable_app.py",
+      "line_start": 8,
+      "line_end": 8,
+      "snippet_text": "    sql = \"SELECT * FROM users WHERE name = '\" + name + \"'\"\n",
+      "snippet_hash": "65f17289ac092e9b5fca67f3a1b72166dd9dffd7f3f36f98a63031c6673f8815",
+      "goal_relevant": true,
+      "matched_terms": [
+        "SQL注入",
+        "sql",
+        "注入"
+      ],
+      "evidence_status": "PASSED",
+      "evidence_reason": null,
+      "is_assumption": false
+    }
+  ],
+  "requirement_mappings": [
+    {
+      "requirement": "SQL 注入",
+      "status": "found",
+      "evidence_file": "vulnerable_app.py",
+      "evidence_line": "8",
+      "note": "本次分析命中相关结论"
+    },
+    {
+      "requirement": "（审查目标未明确的需求项）",
+      "status": "unknown",
+      "evidence_file": "",
+      "evidence_line": "",
+      "note": "材料不足，无法判断"
+    }
+  ]
+}

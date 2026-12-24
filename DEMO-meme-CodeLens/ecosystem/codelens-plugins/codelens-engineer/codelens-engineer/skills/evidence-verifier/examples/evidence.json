@@ -1,0 +1,20 @@
+{
+  "project_root": ".",
+  "items": [
+    {
+      "evidence_id": "EV-OK",
+      "file_path": "sample.py",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet_hash": "9f589ce0512dfdd05527e883c2f623e2db9e17cf3aff4e2b569f162265dad0ae"
+    },
+    {
+      "evidence_id": "EV-TAMPERED",
+      "file_path": "sample.py",
+      "line_start": 9999,
+      "line_end": 9999,
+      "snippet_hash": "tampered_for_demo"
+    }
+  ],
+  "snippet_hash_of_line1": "9f589ce0512dfdd05527e883c2f623e2db9e17cf3aff4e2b569f162265dad0ae"
+}

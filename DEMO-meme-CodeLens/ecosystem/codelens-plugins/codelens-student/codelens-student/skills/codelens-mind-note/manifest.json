@@ -1,0 +1,22 @@
+{
+  "name": "codelens-mind-note",
+  "version": "1.0.0",
+  "description": "把代码阅读结果整理为结构化「代码思维流程笔记」：输出含提纲、正文与执行流程步骤的 Markdown 笔记；流程步骤由本地规则脚本生成，正文由 Agent 基于代码/文档分析填写。",
+  "entrypoint": "scripts/render_note.mjs",
+  "runtime": "Node.js 18+（仅内置模块）",
+  "license": "Apache-2.0",
+  "inputs": {
+    "schema": "schema/input.json"
+  },
+  "outputs": {
+    "schema": "schema/output.json"
+  },
+  "cli": "node scripts/render_note.mjs --file <输入 JSON>  # 输入 {title, goal, content, outline[]}",
+  "tags": [
+    "learning",
+    "code-reading",
+    "notes",
+    "student",
+    "nodejs"
+  ]
+}

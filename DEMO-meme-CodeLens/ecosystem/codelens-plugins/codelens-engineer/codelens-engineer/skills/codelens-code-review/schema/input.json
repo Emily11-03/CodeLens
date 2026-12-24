@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "codelens-code-review input",
+  "type": "object",
+  "required": [
+    "root"
+  ],
+  "properties": {
+    "root": {
+      "type": "string",
+      "description": "待审查的本地项目目录（只读）"
+    },
+    "goal": {
+      "type": "string",
+      "description": "自然语言审查目标，如“审查硬编码”或“只审查 SQL 注入”"
+    },
+    "no_bandit": {
+      "type": "boolean",
+      "default": false,
+      "description": "为 true 时不调用 bandit，结果可跨环境复现"
+    },
+    "demo_tamper": {
+      "type": "boolean",
+      "default": false,
+      "description": "为 true 时追加一条行号越界结论，演示核验拦截与降级"
+    }
+  }
+}

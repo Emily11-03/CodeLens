@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "codelens-exp-outline output",
+  "type": "object",
+  "properties": {
+    "ok": {
+      "type": "boolean"
+    },
+    "model": {
+      "type": "object",
+      "description": "sections(7 小节，每项含 items[{text,line,missing?}])、knowledgePoints、evidence_refs、fileName、totalLines"
+    },
+    "markdown": {
+      "type": "string"
+    }
+  }
+}

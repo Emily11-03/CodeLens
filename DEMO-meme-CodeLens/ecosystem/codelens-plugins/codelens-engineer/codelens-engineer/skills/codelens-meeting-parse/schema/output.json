@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "codelens-meeting-parse output",
+  "type": "object",
+  "properties": {
+    "ok": {
+      "type": "boolean"
+    },
+    "grouped": {
+      "type": "object",
+      "description": "confirmed[] / pending[]（按状态是否含待确认/待完善/待定/不明确判定）"
+    },
+    "summary_markdown": {
+      "type": "string"
+    },
+    "design_markdown": {
+      "type": "string",
+      "description": "概要设计与详细设计（规则模板）"
+    },
+    "test_markdown": {
+      "type": "string",
+      "description": "测试需求（规则模板）"
+    }
+  }
+}

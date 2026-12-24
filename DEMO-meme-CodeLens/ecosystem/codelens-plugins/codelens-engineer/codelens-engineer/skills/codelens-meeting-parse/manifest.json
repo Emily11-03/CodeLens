@@ -1,0 +1,22 @@
+{
+  "name": "codelens-meeting-parse",
+  "version": "1.0.0",
+  "description": "把会议纪要整理为业务需求（已确认/待确认分组）、待办与风险摘要，并生成概要设计、详细设计与测试需求：条目由 Agent 按规范从纪要中提取，分组与设计/测试文档由本地规则脚本生成。",
+  "entrypoint": "scripts/build_artifacts.mjs",
+  "runtime": "Node.js 18+（仅内置模块）",
+  "license": "Apache-2.0",
+  "inputs": {
+    "schema": "schema/input.json"
+  },
+  "outputs": {
+    "schema": "schema/output.json"
+  },
+  "cli": "node scripts/build_artifacts.mjs --file <结构化 JSON>  # 输入 {requirements[], todos[], risks[]}",
+  "tags": [
+    "meeting",
+    "requirements",
+    "design",
+    "engineer",
+    "nodejs"
+  ]
+}

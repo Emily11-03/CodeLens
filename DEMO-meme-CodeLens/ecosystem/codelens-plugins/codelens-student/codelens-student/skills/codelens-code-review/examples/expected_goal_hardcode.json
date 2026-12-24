@@ -1,0 +1,141 @@
+{
+  "summary": {
+    "goal": "审查硬编码",
+    "files_scanned": 1,
+    "python_files_analyzed": 1,
+    "total_findings": 5,
+    "passed": 5,
+    "assumptions": 0,
+    "goal_relevant": 1,
+    "applied_categories": [
+      "硬编码"
+    ],
+    "only_scope_filter": false,
+    "bandit": {
+      "available": false,
+      "status": "disabled"
+    },
+    "demo_tamper": false,
+    "data_source": "local-analysis"
+  },
+  "findings": [
+    {
+      "finding_id": "F-001",
+      "title": "疑似硬编码敏感信息",
+      "description": "文件 vulnerable_app.py 第 4 行疑似硬编码密钥/口令常量，存在凭据泄露风险。",
+      "severity": "high",
+      "category": "硬编码",
+      "impact": "",
+      "suggestion": "将敏感值移至环境变量或密钥管理服务，避免硬编码入库。",
+      "confidence": "medium",
+      "file_path": "vulnerable_app.py",
+      "line_start": 4,
+      "line_end": 4,
+      "snippet_text": "password = \"super-secret-demo-password\"\n",
+      "snippet_hash": "593291f05a0d6672399469179ac41d2d5f7114d6a8b90ced55864d2ca94c8415",
+      "goal_relevant": true,
+      "matched_terms": [
+        "硬编码"
+      ],
+      "evidence_status": "PASSED",
+      "evidence_reason": null,
+      "is_assumption": false
+    },
+    {
+      "finding_id": "F-002",
+      "title": "疑似 SQL 注入风险",
+      "description": "文件 vulnerable_app.py 第 8 行疑似通过字符串拼接/格式化构造 SQL，存在注入风险。",
+      "severity": "high",
+      "category": "SQL注入",
+      "impact": "",
+      "suggestion": "改用参数化查询（占位符 + 参数绑定），禁止拼接用户输入。",
+      "confidence": "medium",
+      "file_path": "vulnerable_app.py",
+      "line_start": 8,
+      "line_end": 8,
+      "snippet_text": "    sql = \"SELECT * FROM users WHERE name = '\" + name + \"'\"\n",
+      "snippet_hash": "65f17289ac092e9b5fca67f3a1b72166dd9dffd7f3f36f98a63031c6673f8815",
+      "goal_relevant": false,
+      "matched_terms": [],
+      "evidence_status": "PASSED",
+      "evidence_reason": null,
+      "is_assumption": false
+    },
+    {
+      "finding_id": "F-003",
+      "title": "异常处理过宽且静默吞没",
+      "description": "文件 vulnerable_app.py 第 15 行捕获过宽异常并直接 pass，问题难以定位。",
+      "severity": "medium",
+      "category": "异常处理",
+      "impact": "",
+      "suggestion": "捕获具体异常类型并记录日志或向上抛出。",
+      "confidence": "medium",
+      "file_path": "vulnerable_app.py",
+      "line_start": 15,
+      "line_end": 15,
+      "snippet_text": "    except Exception:\n",
+      "snippet_hash": "3f3e6a2a3c1d341e722592757574d4660724b4653b53e88642b3a0f7412d110d",
+      "goal_relevant": false,
+      "matched_terms": [],
+      "evidence_status": "PASSED",
+      "evidence_reason": null,
+      "is_assumption": false
+    },
+    {
+      "finding_id": "F-004",
+      "title": "导入语句记录",
+      "description": "文件 vulnerable_app.py 第 1 行存在导入语句，可用于核对依赖与可见性。",
+      "severity": "info",
+      "category": "导入",
+      "impact": "",
+      "suggestion": "确认导入是否必要、是否引入未使用依赖。",
+      "confidence": "medium",
+      "file_path": "vulnerable_app.py",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet_text": "import os\n",
+      "snippet_hash": "3727adff524e0616022eadd8f4af21a0778b29fc4c77bdfefd1afce2cbf5e4b7",
+      "goal_relevant": false,
+      "matched_terms": [],
+      "evidence_status": "PASSED",
+      "evidence_reason": null,
+      "is_assumption": false
+    },
+    {
+      "finding_id": "F-005",
+      "title": "导入语句记录",
+      "description": "文件 vulnerable_app.py 第 2 行存在导入语句，可用于核对依赖与可见性。",
+      "severity": "info",
+      "category": "导入",
+      "impact": "",
+      "suggestion": "确认导入是否必要、是否引入未使用依赖。",
+      "confidence": "medium",
+      "file_path": "vulnerable_app.py",
+      "line_start": 2,
+      "line_end": 2,
+      "snippet_text": "import sqlite3\n",
+      "snippet_hash": "e52ed1f9e7cc6a2831e53b21282352e1486381f1e024d6f004bfd1dc2775ca5b",
+      "goal_relevant": false,
+      "matched_terms": [],
+      "evidence_status": "PASSED",
+      "evidence_reason": null,
+      "is_assumption": false
+    }
+  ],
+  "requirement_mappings": [
+    {
+      "requirement": "硬编码",
+      "status": "found",
+      "evidence_file": "vulnerable_app.py",
+      "evidence_line": "4",
+      "note": "本次分析命中相关结论"
+    },
+    {
+      "requirement": "（审查目标未明确的需求项）",
+      "status": "unknown",
+      "evidence_file": "",
+      "evidence_line": "",
+      "note": "材料不足，无法判断"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+name: codelens-student
+version: 1.0.0
+display_name: CodeLens 学生能力插件
+description: 面向计算机专业学生的 CodeLens 能力包：证据绑定代码审查 + 提示词优化 + 私有知识库 + 代码思维笔记 / 实验文档提纲 / 课件辅助 / 报告检阅 / 证据核验（内置 8 个 Skill）。
+runtime:
+  type: agent-plugin
+metadata:
+  author: meme
+  tags: [codelens, code-review, student, evidence-verification, education]

@@ -1,7 +1,7 @@
 # CodeLens 模块 Skill 包（Agentic Hub 上传用）
 
 > 团队：meme ｜ 作品：CodeLens ｜ 仓库：https://github.com/Emily11-03/CodeLens
-> 说明：此前已提交的 `evidence-verifier`（1.0.1）只是**证据核验内核**（校验文件路径 / 行号区间 / 片段 sha256），不包含工作台各业务模块。本目录把学生、在职两种身份对应的模块功能全部封装为可独立上传的 Skill，并统一放置，便于后续整体升级为插件。
+> 说明：此前已提交的 `evidence-verifier`（1.0.1）只是**证据核验内核**（校验文件路径 / 行号区间 / 片段 sha256），不包含工作台各业务模块。本目录把学生、在职两种身份对应的模块功能全部封装为可独立上传的 Skill，并统一放置；已在此基础上按身份组合为 2 个插件上架。
 
 ## 一、Skill 清单与身份对应
 
@@ -20,7 +20,7 @@
 | 在职专属 | 在职程序员 | 业务需求提取分析（SRS 生成） | `codelens-srs-generate` | 前端规则引擎（缺失要素检测 + SRS 模板生成） | `engineer/codelens-srs-generate/` | [v1.0.0](https://agentichub.openjiuwen.com/skills/44dfa20126844dbc92984222fab45a4f?version=1.0.0) |
 | 在职专属 | 在职程序员 | 概要&详细设计生成 | `codelens-design-generate` | 前端规则引擎（SRS 缺失检测 + 概要/详细设计模板生成） | `engineer/codelens-design-generate/` | [v1.0.0](https://agentichub.openjiuwen.com/skills/745430dd2a42428e904580466f551d4a?version=1.0.0) |
 
-合计：**11 个新增模块 Skill + 1 个已有核验器 Skill = 12 个 Skill**（`codelens-` 前缀统一，适合组合为 `codelens` 插件）。
+合计：**11 个新增模块 Skill + 1 个已有核验器 Skill = 12 个 Skill**（`codelens-` 前缀统一）。已按学生 / 在职身份组合为 2 个插件并上架，见 `../codelens-plugins/`。
 
 每个 Skill 目录结构一致：`SKILL.md`（YAML frontmatter：`name/description/version/tags` + 用途/何时使用/输入输出/流程/限制）、`manifest.json`、`scripts/`、`schema/input.json`、`schema/output.json`、`examples/`（可复现输入与期望输出）、`README.md`、`LICENSE`（Apache-2.0）。
 
@@ -36,7 +36,7 @@
 4. 单独上传图标：`icons/codelens-code-review.png`。
 5. 建议顺序：先传通用 3 个（`codelens-code-review`、`codelens-prompt-optimize`、`codelens-knowledge-base`）→ 再传学生专属 4 个 → 再传在职专属 4 个。
 6. `evidence-verifier` 使用 `../evidence-verifier/`（1.0.1）与 `../evidence-verifier-icon.png` 提交，本目录 `common/evidence-verifier/` 只是同版本副本，**不要重复上传同名同版本**。
-7. 插件升级：上述 Skill 已全部发布，可按同作者 / `codelens-` 前缀组合升级为插件（具体入口与规则以平台页面为准）。
+7. 插件升级：已完成。上述 Skill 已全部发布，并按身份组合为 `codelens-student`、`codelens-engineer` 2 个插件上架（见 `../codelens-plugins/README.md`）。
 
 ## 四、本地验证
 

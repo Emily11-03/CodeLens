@@ -1,0 +1,20 @@
+{
+  "name": "evidence-verifier",
+  "version": "1.0.1",
+  "description": "纯标准库证据核验器：校验文件路径、行号范围与片段 sha256 指纹，输出 PASSED/FAILED，用于让 Agent 结论可审计、不可造假。",
+  "entrypoint": "verifier/evidence_verifier.py",
+  "runtime": "Python 3.10+ 仅标准库",
+  "license": "Apache-2.0",
+  "inputs": {
+    "schema": "schema/input.json"
+  },
+  "outputs": {
+    "schema": "schema/output.json"
+  },
+  "cli": "python verifier/evidence_verifier.py --file <path> --line-start <n> --line-end <n> --hash <sha256> [--root <dir>]",
+  "python_api": [
+    "verify_evidence(file_path, line_start, line_end, expected_hash, project_root=None) -> Verdict",
+    "verify_evidence_batch(items, project_root=None) -> list[dict]"
+  ],
+  "tags": ["evidence", "verification", "code-review", "audit", "stdlib-only"]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "codelens-risk-predict output",
+  "type": "object",
+  "properties": {
+    "ok": {
+      "type": "boolean"
+    },
+    "risk_level": {
+      "type": "string"
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "description": "no/title/level/description/cause/impact/trigger/mitigation"
+      }
+    },
+    "markdown": {
+      "type": "string"
+    }
+  }
+}
