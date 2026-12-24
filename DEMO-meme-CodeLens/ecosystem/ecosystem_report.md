@@ -128,4 +128,6 @@ node ecosystem/codelens-skills/engineer/codelens-srs-generate/scripts/generate_s
 | 插件 `codelens-engineer`（在职能力插件，8 Skill） | 1.0.0 | https://agentichub.openjiuwen.com/assets/ad4325d6e18c4f298940799101fb6195?version=1.0.0 |
 
 - 插件升级：已完成。11 个 `codelens-*` 模块 Skill 与共享内核 `evidence-verifier` 已按学生 / 在职身份组合为 2 个插件（`codelens-student`、`codelens-engineer`）并在 Agentic Hub 上架；单 Skill 仍可按需独立调用。
-- 上游 issue / PR：暂无已提交链接；后续计划将适配层对接问题与 Skill 复用改进整理为 issue / PR 提交到 `openJiuwen-ai/jiuwenswarm`。
+- 上游 issue / PR：已向 `openJiuwen-ai/jiuwenswarm` 提交 1 条功能提案 issue（未提交 PR，待维护者确认能力归属后再按贡献规范提交）：
+  - [#16956 `[Feature]: 为文件/代码引用提供独立证据核验能力（路径 + 行号区间 + 片段 sha256）`](https://github.com/openJiuwen-ai/jiuwenswarm/issues/16956)（提交者 `Emily11-03`，状态 open）
+  - 提案以 `evidence-verifier` 1.0.1 为参考原型，聚焦「通用文件/行号引用证据核验」这一上游缺口，并如实界定其能力边界为一致性核验 / 接地门槛；候选落点为 `workswarm-builtin` 内置能力或 Hub 独立 Skill。

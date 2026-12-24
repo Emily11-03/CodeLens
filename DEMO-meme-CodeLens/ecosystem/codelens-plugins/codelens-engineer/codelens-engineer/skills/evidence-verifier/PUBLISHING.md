@@ -49,6 +49,8 @@ PY
 
 配套的 11 个业务模块 Skill（`codelens-*`，1.0.0）详情页链接见 `../ecosystem_report.md` 第 4 节。
 
+以本核验器为参考原型，已向上游 `openJiuwen-ai/jiuwenswarm` 提交功能提案 issue [#16956](https://github.com/openJiuwen-ai/jiuwenswarm/issues/16956)（ `[Feature]: 为文件/代码引用提供独立证据核验能力（路径 + 行号区间 + 片段 sha256）`，状态 open）；PR 待维护者确认能力归属后再按上游贡献规范提交。
+
 ## 4. 安全加固说明（1.0.1）
 
 1. 新增 `_resolve_within_root()`：给定 `project_root` 时强制路径沙箱，`file_path` 须为相对路径，`os.path.realpath` 规范化后严格位于根目录内（`os.path.commonpath` 校验），拒绝绝对路径、`../` 逃逸与指向根目录外的符号链接；该校验先于文件存在性判断，避免探测越界文件。未给定 `project_root` 时同样禁止 `..` 穿越。
